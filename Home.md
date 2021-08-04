@@ -69,5 +69,5 @@ private final Executor executor;
 ### 普通java
 
 ## 系统架构
-
+[系统架构图](images／architecture.png)
 ## 服务端部署指南
