@@ -81,7 +81,7 @@ private final Executor executor;
 
 ## 系统架构
 
-![系统架构图](images/architecture.png)
+![系统架构图](https://images.gitee.com/uploads/images/2021/0807/230610_b05006a8_5057838.png "Image001.png")
 
 
 
