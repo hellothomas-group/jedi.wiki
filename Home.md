@@ -1,5 +1,7 @@
-## 客户端使用指南
+## 一. 客户端使用指南
+
 ### springboot应用
+
 #### 1.依赖
 
 maven
@@ -15,7 +17,7 @@ maven
 gradle
 
 ```yml
-
+implementation group: 'xyz.hellothomas', name: 'jedi-client', version: '0.0.5'
 ```
 
 #### 2.配置
@@ -79,21 +81,25 @@ private final Executor executor;
 
 
 
-## 系统架构
+## 二. 系统架构
 
 ![系统架构图](https://images.gitee.com/uploads/images/2021/0807/230610_b05006a8_5057838.png "Image001.png")
 
 
 
-## 服务端部署指南
+## 三. 服务端部署指南
 
-#### 数据库
+### 数据库
 
-申请两个数据库，分别执行doc/db/tables_jedi_config.sql，doc/db/tables_jedi_consumer.sql建表
+部署两个数据库，分别执行doc/db/tables_jedi_config.sql，doc/db/tables_jedi_consumer.sql建表
 
-#### 应用
+### KAFKA
 
-1.jedi-config
+性能收集推荐使用KAFKA，部署KAFKA
+
+### 应用
+
+#### 1.jedi-config
 
 修改配置文件
 
@@ -102,7 +108,7 @@ swagger:
   enable: true #无需swagger,则置为false,以下无需配置
   base-package: xyz.hellothomas.jedi.config.api
   title: Jedi-Config-Service
-  host: 127.0.0.1:8081 #替换config url
+  host: 127.0.0.1:8081 #替换config域名
   description: Jedi-Config服务
   version: 1.0.0
   contact:
@@ -119,7 +125,7 @@ spring:
 
 config-service:
   cache-enabled: true
-  consumer-url: http://127.0.0.1:8080 #替换consumer url
+  consumer-url: http://127.0.0.1:8080 #替换consumer域名
   aspect.logging.enable: true
 ```
 
@@ -129,23 +135,23 @@ config-service:
 mvn clean package -pl jedi-config -am
 ```
 
-2.jedi-admin
+#### 2.jedi-admin
 
 修改配置文件
 
 ```yaml
 swagger:
   enable: true #无需swagger,则置为false,以下无需配置
-  base-package: xyz.hellothomas.jedi.config.api
-  title: Jedi-Config-Service
-  host: 127.0.0.1:8081 #替换config url
-  description: Jedi-Config服务
+  base-package: xyz.hellothomas.jedi.admin.api
+  title: Jedi-Admin-Service
+  host: 127.0.0.1:8082 #替换admin域名
+  description: Jedi-Admin服务
   version: 1.0.0
   contact:
     name: Thomas
     url: https://www.hellothomas.xyz
     email: tyty2017@qq.com
-    
+
 spring:
   datasource:
     url: jdbc:mysql://127.0.0.1:3306/my_monitor?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true
@@ -153,10 +159,9 @@ spring:
     username: root #替换数据库用户名
     password: 123456 #替换数据库密码
 
-config-service:
-  cache-enabled: true
-  consumer-url: http://127.0.0.1:8080 #替换consumer url
+admin-service:
   aspect.logging.enable: true
+  consumer-url: http://127.0.0.1:8080 #替换consumer域名
 ```
 
 打包
@@ -165,47 +170,65 @@ config-service:
 mvn clean package -pl jedi-config -am
 ```
 
-3.jedi-consmer
+#### 3.jedi-consmer
 
 修改配置文件
 
 ```yaml
-swagger:
-  enable: true #无需swagger,则置为false,以下无需配置
-  base-package: xyz.hellothomas.jedi.config.api
-  title: Jedi-Config-Service
-  host: 127.0.0.1:8081 #替换config url
-  description: Jedi-Config服务
-  version: 1.0.0
-  contact:
-    name: Thomas
-    url: https://www.hellothomas.xyz
-    email: tyty2017@qq.com
-    
 spring:
   datasource:
     url: jdbc:mysql://127.0.0.1:3306/my_monitor?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true
       &serverTimezone=Asia/Shanghai #替换数据库url
     username: root #替换数据库用户名
-    password: 123456 #替换数据库密码
+    password: 222222 #替换数据库密码
 
-config-service:
-  cache-enabled: true
-  consumer-url: http://127.0.0.1:8080 #替换consumer url
+swagger:
+  enable: true #无需swagger,则置为false,以下无需配置
+  base-package: xyz.hellothomas.jedi.consumer.api
+  title: Jedi-Consumer-Service
+  host: 127.0.0.1:8080 #替换consumer域名
+  description: Jedi-Consumer服务
+  version: 1.0.0
+  contact:
+    name: Thomas
+    url: https://www.hellothomas.xyz
+    email: tyty2017@qq.com
+
+consumer:
+  type: HTTP #若配置为KAFKA,则需配置spring.kafka.*
+  url: http://127.0.0.1:8080 #替换consumer域名
+  executor-ticker-topic: executor-ticker
+  executor-task-topic: executor-task
+  executor-shutdown-topic: executor-shutdown
+  custom-notification-topic: custom-notification
+
+consumer-service:
   aspect.logging.enable: true
 ```
 
 打包
 
 ```shell
-mvn clean package -pl jedi-config -am
-```
-
-4.jedi-ui
-
-```shell
-mvn clean package -pl jedi-admin -am
-mvn clean package -pl jedi-config -am
 mvn clean package -pl jedi-consumer -am
+```
+
+#### 4.jedi-ui
+
+```shell
+npm run build #生成dist文件夹
+
+dockerfile
+FROM nginx:1.21
+
+MAINTAINER hellothomas
+
+ENV TZ=Asia/Shanghai
+
+COPY dist/ /usr/local/nginx/html/ #将编译好的dist文件放置nginx目录下
+COPY nginx.conf /etc/nginx/nginx.conf #将源码中nginx.conf替换nginx中同名文件
+
+EXPOSE 8080
+
+RUN echo 'echo init ok!'
 ```
 
