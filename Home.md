@@ -7,6 +7,7 @@
 maven
 
 ```xml
+<!--最新版本0.0.6-->
 <dependency>
     <groupId>xyz.hellothomas</groupId>
     <artifactId>jedi-client</artifactId>
