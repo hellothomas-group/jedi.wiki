@@ -27,9 +27,9 @@ implementation group: 'xyz.hellothomas', name: 'jedi-client', version: '0.0.8'
 jedi:
     enable: true #必配置，不打开无法使用管理平台
     offline-enable: false #脱机模式，默认false，使用本地配置
-    url: http://jedi-config.hellothomas.xyz #offline-enable为flase时必配置 config的地址
-    namespace: dev #offline-enable为flase时必配置，环境
-    app-id: LG51.PXV9 #offline-enable为flase时必配置，应用名
+    url: http://jedi-config.hellothomas.xyz #offline-enable为false时必配置 config的地址
+    namespace: dev #offline-enable为false时必配置，环境
+    app-id: LG51.PXV9 #offline-enable为false时必配置，应用名
     executors: jedi-default-executor,test-pool1 #多个线程池使用逗号隔开，若不配置使用默认线程池jedi-default-executor
     #以下为每个线程池默认配置,可不配置，具体含义可以参考jdk java.util.concurrent.ThreadPoolExecutor
     jedi-default-executor:
