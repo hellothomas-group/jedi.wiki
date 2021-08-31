@@ -18,7 +18,7 @@ maven
 gradle
 
 ```yml
-implementation group: 'xyz.hellothomas', name: 'jedi-client', version: '0.0.5'
+implementation group: 'xyz.hellothomas', name: 'jedi-client', version: '0.0.8'
 ```
 
 #### 2.配置
@@ -55,6 +55,19 @@ jedi:
 示例代码
 
 ```java
+// 非显式
+
+// 当容器只有一个JediThreadPoolExecutor时，executorName可不配置
+// taskName不配置时，默认值jedi-default-task，支持SpEL
+// taskExtraData可不配置，支持SpEL
+@JediAsync(executorName = "xx0", taskName = "xx1", taskExtraData = "xx2")
+```
+
+
+
+```java
+// 显式
+
 @Autowired
 @Qualifier("xxx") //多个JediThreadPoolExecutor，需指定bean
 private JediThreadPoolExecutor executor;
@@ -69,9 +82,8 @@ executor.submit(new JediRunnable(executor, "任务名", () -> {
 ```
 
 需带返回值的任务可使用JediCallable
-最小侵入，注入原生的Executor，此用法无法在管理平台上面显示具体任务的数据分析条目
 
-最小侵入
+可注入原生的Executor
 
 ```java
 @Autowired
