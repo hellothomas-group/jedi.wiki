@@ -26,11 +26,12 @@ implementation group: 'xyz.hellothomas', name: 'jedi-client', version: '0.0.9'
 ```yaml
 jedi:
     enable: true #必配置，不打开无法使用管理平台
-    mode: 0 #模式,默认0 0:监控+参数动态配置 1:仅监控 2:仅参数动态配置 3:脱机模式(仅使用本地配置)
-    url: http://jedi-config.hellothomas.xyz #offline-enable为false时必配置 config的地址
-    namespace: dev #mode非脱机模式时必配置，环境
-    app-id: my-netty #mode非脱机模式时必配置，应用名
-    order: 0 #jedi监控切面优先级,默认0
+    mode: 0 #模式，默认0 0:监控+参数动态配置 1:仅监控 2:仅参数动态配置 3:脱机模式(仅使用本地配置)
+    #mode非脱机模式时，url、namespace、app-id必配置
+    url: http://jedi-config.hellothomas.xyz #config的地址
+    namespace: dev #环境
+    app-id: my-netty #应用名
+    order: 0 #jedi监控切面优先级，默认0
     executors: jedi-default-executor,test-pool1 #多个线程池使用逗号隔开，若不配置使用默认线程池jedi-default-executor
     #以下为每个线程池默认配置,可不配置，具体含义可以参考jdk java.util.concurrent.ThreadPoolExecutor
     jedi-default-executor:
