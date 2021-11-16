@@ -7,29 +7,30 @@
 maven
 
 ```xml
-<!--最新版本0.0.8-->
+<!--最新版本0.0.9-->
 <dependency>
     <groupId>xyz.hellothomas</groupId>
     <artifactId>jedi-client</artifactId>
-    <version>0.0.8</version>
+    <version>0.0.9</version>
 </dependency>
 ```
 
 gradle
 
 ```yml
-implementation group: 'xyz.hellothomas', name: 'jedi-client', version: '0.0.8'
+implementation group: 'xyz.hellothomas', name: 'jedi-client', version: '0.0.9'
 ```
 
 #### 2.配置
 
 ```yaml
 jedi:
-    enable: true #必配置，不打开无法使用管理平台
-    offline-enable: false #脱机模式，默认false，使用本地配置
-    url: http://jedi-config.hellothomas.xyz #offline-enable为false时必配置 config的地址
-    namespace: dev #offline-enable为false时必配置，环境
-    app-id: my-netty #offline-enable为false时必配置，应用名
+    **enable**: true #必配置，不打开无法使用管理平台
+    mode: 0 #模式,默认0 0:监控+参数动态配置 1:仅监控 2:仅参数动态配置 3:脱机模式(仅使用本地配置)
+    **url**: http://jedi-config.hellothomas.xyz #offline-enable为false时必配置 config的地址
+    **namespace**: dev #mode非脱机模式时必配置，环境
+    **app-id**: my-netty #mode非脱机模式时必配置，应用名
+    order: 0 #jedi监控切面优先级,默认0
     executors: jedi-default-executor,test-pool1 #多个线程池使用逗号隔开，若不配置使用默认线程池jedi-default-executor
     #以下为每个线程池默认配置,可不配置，具体含义可以参考jdk java.util.concurrent.ThreadPoolExecutor
     jedi-default-executor:
@@ -132,7 +133,7 @@ swagger:
     
 spring:
   datasource:
-    url: jdbc:mysql://127.0.0.1:3306/my_monitor?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true
+    url: jdbc:mysql://127.0.0.1:3306/jedi_config?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true
       &serverTimezone=Asia/Shanghai #替换数据库url
     username: root #替换数据库用户名
     password: 123456 #替换数据库密码
@@ -168,7 +169,7 @@ swagger:
 
 spring:
   datasource:
-    url: jdbc:mysql://127.0.0.1:3306/my_monitor?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true
+    url: jdbc:mysql://127.0.0.1:3306/jedi_config?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true
       &serverTimezone=Asia/Shanghai #替换数据库url
     username: root #替换数据库用户名
     password: 123456 #替换数据库密码
@@ -191,7 +192,7 @@ mvn clean package -pl jedi-config -am
 ```yaml
 spring:
   datasource:
-    url: jdbc:mysql://127.0.0.1:3306/my_monitor?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true
+    url: jdbc:mysql://127.0.0.1:3306/jedi_consumer?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true
       &serverTimezone=Asia/Shanghai #替换数据库url
     username: root #替换数据库用户名
     password: 222222 #替换数据库密码
