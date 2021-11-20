@@ -115,7 +115,8 @@ private final Executor executor;
 
 ### 数据库
 
-部署两个数据库，分别执行doc/db/tables_jedi_config.sql，doc/db/tables_jedi_consumer.sql建表
+部署两个数据库jedi_config、jedi_consumer(Mysql8.0+)
+分别执行doc/db/tables_jedi_config.sql，doc/db/tables_jedi_consumer.sql建表
 
 ### KAFKA
 
