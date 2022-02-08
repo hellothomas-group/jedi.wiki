@@ -50,6 +50,16 @@ jedi:
         ticker-cycle: 5000 #本客户端向服务端打点周期ms
         allow-core-thread-time-out: false
         rejected-execution-handler: java.util.concurrent.ThreadPoolExecutor$AbortPolicy
+  #任务持久化相关配置
+  persistence:
+    enable: true #默认false，开启后结合@JediAsync持久化任务
+    retryer:
+      enable: true #默认false
+      path: /jedi/tasks/retry #重试时暴露的requestMapping path
+    recover:
+      enable: true #默认false
+      data-source-names: datasource1,datasource2 #需要自恢复的数据源，单数据源应用可不配置
+      executor: jedi-default-executor #自恢复任务本身的执行器，不配置时直接新建线程处理
 ```
 
 #### 3.代码
@@ -57,45 +67,15 @@ jedi:
 示例代码
 
 ```java
-// 非显式
 
 // 当容器只有一个JediThreadPoolExecutor时，executorName可不配置
 // taskName不配置时，默认值jedi-default-task，支持SpEL
 // taskExtraData可不配置，支持SpEL
-@JediAsync(executorName = "xx0", taskName = "xx1", taskExtraData = "xx2")
+// persistent默认false，是否持久化
+// dataSourceName指定持久化的数据源，单数据源应用可不配置
+// recoverable默认false，是否需要故障自恢复，即重启时自动执行数据库中未执行任务
+@JediAsync(executorName = "xx0", taskName = "xx1", taskExtraData = "xx2", persistent = true, dataSourceName = "xx3", recoverable = true)
 ```
-
-
-
-```java
-// 显式
-
-@Autowired
-@Qualifier("xxx") //多个JediThreadPoolExecutor，需指定bean
-private JediThreadPoolExecutor executor;
-
-executor.execute(new JediRunnable(executor, "任务名", () -> {
-//业务逻辑
-}));
-
-executor.submit(new JediRunnable(executor, "任务名", () -> {
-//业务逻辑
-}));
-```
-
-需带返回值的任务可使用JediCallable
-
-可注入原生的Executor
-
-```java
-@Autowired
-@Qualifier("xxx") 
-private final Executor executor;
-```
-
-### 普通java
-
-
 
 
 ## 二. 设计与实现
