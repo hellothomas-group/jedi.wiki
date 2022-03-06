@@ -1,4 +1,4 @@
-## 一. 客户端使用指南
+## 一. SDK使用指南
 
 ### springboot应用
 
@@ -49,6 +49,8 @@ jedi:
         queue-capacity: 1000
         ticker-cycle: 5000 #本客户端向服务端打点周期ms
         allow-core-thread-time-out: false
+        # 若需使用JDK CallerRunsPolicy，请使用JediCallerRunsPolicy替换
+        # xyz.hellothomas.jedi.core.internals.executor.JediThreadPoolExecutor$JediCallerRunsPolicy
         rejected-execution-handler: java.util.concurrent.ThreadPoolExecutor$AbortPolicy
   #任务持久化相关配置
   persistence:
@@ -74,34 +76,45 @@ jedi:
 // persistent默认false，是否持久化
 // dataSourceName指定持久化的数据源，单数据源应用可不配置
 // recoverable默认false，是否需要故障自恢复，即重启时自动执行数据库中未执行任务
-@JediAsync(executorName = "xx0", taskName = "xx1", taskExtraData = "xx2", persistent = true, dataSourceName = "xx3", recoverable = true)
+// traceable默认true，是否需要异步链路，使用时需实现AsyncTraceFactory替换默认实现
+@JediAsync(executorName = "xx0", taskName = "‘xx1’", taskExtraData = "‘xx2’", persistent = true, dataSourceName = "xx3", recoverable = true, traceable = true)
 ```
 
+#### 4.数据库
+
+使用任务持久化功能时，需要建JEDI_TASK_EXECUTION表。
+
+建表脚本在jedi-client依赖包中resources/script目录下，mysql执行schema-mysql.sql，oracle执行schema-oracle.sql。
 
 ## 二. 设计与实现
 
 ### 功能设计图
 
-![功能设计图](https://images.gitee.com/uploads/images/2021/1118/230153_5eee8668_5057838.png "功能设计图.png")
+![功能设计图](https://user-images.githubusercontent.com/30972648/156911422-afb26a3f-a7e3-4d44-8099-c7a95f7170ab.png)
 
 
 
 ### 系统架构图
 
-![系统架构图](https://images.gitee.com/uploads/images/2021/1118/230315_eca4382a_5057838.png "系统架构图.png")
+![系统架构图](https://user-images.githubusercontent.com/30972648/156911221-973307c3-afe4-4e6b-8786-44760b4f4b61.png)
 
-
-
-## 三. 服务端部署指南
+## 三. 平台部署指南
 
 ### 数据库
 
-部署两个数据库jedi_config、jedi_consumer(Mysql8.0+)
+部署两个数据库jedi_config、jedi_consumer(**Mysql8.0+**)
 分别执行doc/db/tables_jedi_config.sql，doc/db/tables_jedi_consumer.sql建表
 
 ### KAFKA
 
 性能收集推荐使用KAFKA，部署KAFKA
+
+创建4个topic，分别用作线程池打点，任务数据上报，线程池关闭，自定义通知。命名可自定义，**jedi-consmer**中需配置一致。
+
+  executor-ticker-topic: executor-ticker
+  executor-task-topic: executor-task
+  executor-shutdown-topic: executor-shutdown
+  custom-notification-topic: custom-notification
 
 ### 应用
 
@@ -168,6 +181,7 @@ spring:
 admin-service:
   aspect.logging.enable: true
   consumer-url: http://127.0.0.1:8080 #替换consumer域名
+  super-admin: admin #超级管理员
 ```
 
 打包
