@@ -7,18 +7,18 @@
 maven
 
 ```xml
-<!--最新release版本0.0.9, snapshot版本0.0.11-SNAPSHOT-->
+<!--最新release版本0.0.11, snapshot版本0.0.12-SNAPSHOT-->
 <dependency>
     <groupId>xyz.hellothomas</groupId>
     <artifactId>jedi-client</artifactId>
-    <version>0.0.9</version>
+    <version>0.0.11</version>
 </dependency>
 ```
 
 gradle
 
 ```yml
-implementation group: 'xyz.hellothomas', name: 'jedi-client', version: '0.0.9'
+implementation group: 'xyz.hellothomas', name: 'jedi-client', version: '0.0.11'
 ```
 
 #### 2.配置
@@ -28,7 +28,7 @@ jedi:
     enable: true #必配置，不打开无法使用管理平台
     mode: 0 #模式，默认0 0:监控+参数动态配置 1:仅监控 2:仅参数动态配置 3:脱机模式(仅使用本地配置)
     #mode非脱机模式时，url、namespace、app-id必配置
-    url: http://jedi-config.hellothomas.xyz #config的地址
+    url: http://jedi-config.hellothomas.xyz:8081 #config的地址
     namespace: dev #环境
     app-id: my-netty #应用名
     order: 0 #jedi监控切面优先级，默认0
