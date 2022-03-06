@@ -77,7 +77,8 @@ jedi:
 // dataSourceName指定持久化的数据源，单数据源应用可不配置
 // recoverable默认false，是否需要故障自恢复，即重启时自动执行数据库中未执行任务
 // traceable默认true，是否需要异步链路，使用时需实现AsyncTraceFactory替换默认实现
-@JediAsync(executorName = "xx0", taskName = "‘xx1’", taskExtraData = "‘xx2’", persistent = true, dataSourceName = "xx3", recoverable = true, traceable = true)
+@JediAsync(executorName = "xx0", taskName = "'xx1", taskExtraData = "'xx2'", persistent = true, dataSourceName = 
+        "xx3", recoverable = true, traceable = true)
 ```
 
 #### 4.数据库
