@@ -7,18 +7,18 @@
 maven
 
 ```xml
-<!--最新release版本0.0.11, snapshot版本0.0.12-SNAPSHOT-->
+<!--最新release版本0.0.13-->
 <dependency>
     <groupId>xyz.hellothomas</groupId>
     <artifactId>jedi-client</artifactId>
-    <version>0.0.11</version>
+    <version>0.0.13</version>
 </dependency>
 ```
 
 gradle
 
 ```yml
-implementation group: 'xyz.hellothomas', name: 'jedi-client', version: '0.0.11'
+implementation group: 'xyz.hellothomas', name: 'jedi-client', version: '0.0.13'
 ```
 
 #### 2.配置
